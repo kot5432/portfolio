@@ -115,6 +115,25 @@ body,header,.project,.item,.vision,#interests,.room-nav a,.tags span,button{tran
 .skill-columns{gap:16px}.skill-columns>div{background:var(--portfolio-paper);padding:20px;border-radius:4px;min-width:0}.skill-columns>div:last-child{background:var(--portfolio-band)}.skill-row{display:grid;grid-template-columns:minmax(80px,30%) minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0}.skill-row strong{font-size:13px;overflow-wrap:anywhere}.skill-row p{margin:0;font-size:14px}.development-note{background:var(--portfolio-paper);border-left:3px solid var(--portfolio-rule);padding:16px 20px}.development-note h3{margin:0}.interest-entry{background:var(--portfolio-band);padding:14px;border-top:2px solid var(--portfolio-rule)}.interest-entry:nth-child(2){background:var(--portfolio-band-strong)}.interest-entry h3{font-size:16px;line-height:1.5}.interest-entry p{font-size:14px;line-height:1.65}.value-grid>div{background:var(--portfolio-paper);font-size:15px}.portfolio-vision{background:var(--portfolio-vision);color:var(--portfolio-vision-text);margin-top:24px}.portfolio-vision h2{color:inherit}.portfolio-vision p{color:inherit}
 @media(max-width:700px){.portfolio-section{padding:26px 0}.portfolio-section h2{font-size:24px;margin:4px 0 15px;line-height:1.4}.portfolio-section p{font-size:14px;line-height:1.75;margin:8px 0}.portfolio-section .eyebrow{font-size:10px}.profile-layout,.skill-columns,.detail-grid{gap:12px}.now-panel{padding:12px 14px}.now-panel dl{gap:5px 8px}.now-panel dd{font-size:13px}.work-case{padding:13px;margin-bottom:12px}.work-overview,.work-overview.reverse{grid-template-columns:minmax(0,1fr) minmax(0,35%);grid-template-areas:"heading visual" "description description";gap:10px;align-items:center}.work-overview h3{font-size:clamp(20px,5.5vw,25px);margin:5px 0;overflow-wrap:anywhere}.work-heading .status{font-size:10px}.work-heading .work-lead{font-size:13px;line-height:1.55;margin:4px 0}.work-visual{padding:5px;align-self:center}.work-visual figcaption{font-size:9px;line-height:1.4;margin-top:4px}.work-description .tags{margin-top:7px}.work-description .tags span{font-size:11px}.work-links{gap:0 12px;margin-top:5px}.work-links a{font-size:12px;min-height:44px}.work-detail{margin-top:8px}.work-detail summary{font-size:14px;padding:10px 12px}.detail-grid{padding:0 12px 12px}.other-work{padding:14px}.experience-list article{grid-template-columns:75px minmax(0,1fr);gap:10px;padding:12px 0}.experience-list article>span{font-size:11px;line-height:1.5}.experience-list h3{font-size:16px}.experience-list p{margin:4px 0}.skill-columns>div{padding:14px}.skill-columns h3{font-size:16px}.skill-row{grid-template-columns:minmax(80px,30%) minmax(0,1fr);padding:7px 0}.skill-row p{margin:0;font-size:13px}.development-note{margin-top:12px;padding:12px 14px}.development-note h3{font-size:16px}.interest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.interest-entry{padding:10px;min-width:0}.interest-entry:last-child{grid-column:1/-1}.interest-entry h3{font-size:14px;overflow-wrap:anywhere}.interest-entry p{font-size:13px;line-height:1.65;margin:5px 0}.value-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.value-grid>div{font-size:13px;padding:9px;line-height:1.6}.portfolio-vision{padding:18px;margin-top:16px}.portfolio-vision h2{font-size:22px}}
 @media(max-width:340px){.work-overview,.work-overview.reverse{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "visual" "description"}.work-visual{max-width:200px}.interest-grid,.value-grid{grid-template-columns:1fr}.experience-list article{grid-template-columns:1fr;gap:3px}}
+
+/* Editorial motion: independent of the room, no layout shift or hidden content. */
+@keyframes editorial-enter{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes editorial-rule{from{transform:scaleX(.15);opacity:.35}to{transform:scaleX(1);opacity:1}}
+@keyframes editorial-detail{from{opacity:.55;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.portfolio-section.entered:not(.hero){animation:none}
+.portfolio-section>.eyebrow{display:inline-block;position:relative}
+.portfolio-section>.eyebrow::after{content:"";display:block;width:28px;height:2px;background:var(--portfolio-rule);margin-top:5px;transform-origin:left}
+.portfolio-section>.eyebrow.motion-entered::after{animation:editorial-rule .42s cubic-bezier(.2,.7,.2,1) both}
+.portfolio-section .motion-entered{animation:editorial-enter .46s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--motion-delay,0ms)}
+.portfolio-section .room-arrival,.portfolio-section.room-arrival{animation:room-arrival 1.2s ease-out}
+.work-detail[open]>.detail-grid{animation:editorial-detail .25s ease-out both}
+.work-detail summary{transition:background-color .18s ease,color .18s ease}
+.work-detail[open] summary{background:var(--portfolio-band)}
+.work-case,.interest-entry,.value-grid>div,.work-links a{transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+@media(hover:hover) and (pointer:fine){.work-case:hover{border-left-color:var(--accent);box-shadow:0 4px 16px #344d6012}.interest-entry:hover,.value-grid>div:hover{border-color:var(--accent);background:var(--portfolio-band-strong)}.work-detail summary:hover{background:var(--portfolio-band)}.work-links a:hover{text-decoration-thickness:2px}}
+.portfolio-section :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){.portfolio-section .motion-entered{animation-duration:.32s;animation-delay:0ms}}
+@media(prefers-reduced-motion:reduce){.portfolio-section .motion-entered,.portfolio-section>.eyebrow.motion-entered::after,.work-detail[open]>.detail-grid,.portfolio-section.room-arrival,.portfolio-section .room-arrival{animation:none!important}.portfolio-section *{transition:none!important}}
 </style>
 </head>
 <body id="top">
@@ -155,9 +174,24 @@ function updateScroll(){
  links.forEach((a,i)=>{a.classList.toggle('active',i===active);if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
 }
 addEventListener('scroll',updateScroll,{passive:true});addEventListener('resize',updateScroll);updateScroll();
+// Reveal individual editorial blocks once, only as they enter the viewport.
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('entered');observer.unobserve(e.target);}});},{threshold:.08});
- document.querySelectorAll('main section:not(.hero)').forEach(el=>observer.observe(el));
+ const motionSelector='.portfolio-section > .eyebrow,.portfolio-section > h2,.profile-layout > *, .work-case,.other-work,.experience-list > article,.skill-columns > div,.development-note,.interest-entry,.value-grid > div,.portfolio-vision,.portfolio-section#links > .work-links';
+ const blocks=[...document.querySelectorAll(motionSelector)];
+ const observer=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+  visible.forEach((e,i)=>{
+   e.target.style.setProperty('--motion-delay',Math.min(i,3)*55+'ms');
+   e.target.classList.add('motion-entered');observer.unobserve(e.target);
+  });
+ },{threshold:0,rootMargin:'0px 0px -24px 0px'});
+ blocks.forEach(el=>observer.observe(el));
+ // Direct room navigation should never wait for a reveal.
+ document.querySelectorAll('.room-object,.room-nav a').forEach(a=>a.addEventListener('click',()=>{
+  const target=document.getElementById(a.getAttribute('href').slice(1));
+  if(!target)return;
+  blocks.filter(el=>el===target||target.contains(el)||el.contains(target)).forEach(el=>{observer.unobserve(el);el.classList.remove('motion-entered');});
+ }));
 }
 const tip=document.querySelector('.room-tooltip'),visual=document.querySelector('.room-visual');const roomObjects=[...document.querySelectorAll('.room-object')];function hideTip(){tip.hidden=true;roomObjects.forEach(el=>el.classList.remove('is-preview'))}function showTip(el){hideTip();el.classList.add('is-preview');const [name,desc]=el.dataset.tip.split(' — ');const title=document.createElement('strong'),detail=document.createElement('small');title.textContent=name;detail.textContent=desc+' · 詳細へ';tip.replaceChildren(title,detail);tip.hidden=false;const r=el.getBoundingClientRect(),v=visual.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(v.width-tip.offsetWidth,r.left-v.left+r.width/2-tip.offsetWidth/2))+'px';const above=r.top-v.top-tip.offsetHeight-8;tip.style.top=(above>=0?above:r.bottom-v.top+8)+'px'}function arrive(el){hideTip();const target=document.getElementById(el.getAttribute('href').slice(1));if(target){target.classList.remove('room-arrival');requestAnimationFrame(()=>target.classList.add('room-arrival'));}}roomObjects.forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(el)});el.addEventListener('pointerleave',hideTip);el.addEventListener('focus',()=>showTip(el));el.addEventListener('blur',hideTip);el.addEventListener('click',()=>arrive(el));});document.querySelectorAll('.room-nav a').forEach(a=>{const el=roomObjects.find(o=>o.getAttribute('href')===a.getAttribute('href'));if(!el)return;a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(el)});a.addEventListener('pointerleave',hideTip);a.addEventListener('focus',()=>showTip(el));a.addEventListener('blur',hideTip);a.addEventListener('click',()=>arrive(el));});document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});addEventListener('resize',hideTip);
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('room-paused',!e.isIntersecting))).observe(document.querySelector('.room-visual'));}
