@@ -30,10 +30,34 @@ p{margin:8px 0}.actions{margin-top:16px}
 #links{padding:20px 0}footer{padding:16px 24px}
 @media(max-width:700px){section{padding:28px 0}.hero,.split,.project,.grid,.project-details,#interests .grid{grid-template-columns:1fr;gap:12px}.project,.vision{padding:16px}}
 @media(min-width:701px) and (max-width:950px){#interests .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* V3: section rhythm and motion */
+.hero{background:linear-gradient(110deg,#e6eef3,#f5f8fa);padding:32px 24px;margin-top:16px;border-bottom:0;border-left:4px solid #7892a6}
+.hero .facts{background:#fff;border:1px solid var(--line)}
+#projects .project{border-top:3px solid #7892a6;transition:transform .2s,box-shadow .2s}
+#projects .project:nth-of-type(2){border-top-color:#adc4d3}
+#projects .project:hover{transform:translateY(-3px);box-shadow:0 5px 14px #344d6014}
+#interests{background:var(--soft);padding:24px;margin-top:12px;border-bottom:0}
+#interests .item{border-top:2px solid #a9bfce}
+#experiences .grid{display:block;border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
+#experiences .item{position:relative;border:0;padding:8px 0}
+#experiences .item:before{content:"";position:absolute;left:-30px;top:19px;width:10px;height:10px;border-radius:50%;background:#7892a6;border:2px solid var(--bg)}
+#skills .item{background:white;border:1px solid var(--line);padding:12px 16px}
+#values .vision{background:#344d60;color:white;padding:24px}
+#values .vision h2{color:white}
+#values .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#values .item{border-top:2px solid #7892a6;font-weight:600}
+nav a{position:relative}nav a.active{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+#scroll-progress{height:3px;background:#7892a6;width:0;position:absolute;bottom:0;left:0;pointer-events:none}
+@keyframes intro-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero>div,.hero>.facts{animation:intro-in .55s ease both}
+.hero>.facts{animation-delay:.12s}
+section.entered:not(.hero){animation:intro-in .45s ease both}
+@media(max-width:700px){.hero,#interests{padding:20px 16px}#values .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
-<header><div class="nav"><a class="brand" href="#top">Koto.</a><button id="menu" aria-expanded="false" aria-controls="navigation">メニュー</button><nav id="navigation" aria-label="ページ内ナビゲーション"><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#vision">Vision</a></nav></div></header>
+<header><div class="nav"><a class="brand" href="#top">Koto.</a><button id="menu" aria-expanded="false" aria-controls="navigation">メニュー</button><nav id="navigation" aria-label="ページ内ナビゲーション"><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#values">Vision</a></nav></div><div id="scroll-progress" aria-hidden="true"></div></header>
 <main>
 <section class="hero" id="about"><div><span class="eyebrow">HELLO, I'M KOTO.</span><h1>好奇心から、<br>次の挑戦へ。</h1><p>情報技術を学びながら、アプリ開発やコンテストなど、さまざまなことに挑戦しています。新しいことを学び、考え、形にすることを大切にしています。</p><div class="actions"><a class="action" href="#projects">制作物を見る</a><a class="action secondary" href="#skills">技術・学習を見る</a></div></div><dl class="facts"><dt>CURRENT FOCUS</dt><dd>個人アプリ開発</dd><dd>AI・データサイエンス</dd><dd>技術学習・コンテスト</dd></dl></section>
 
@@ -53,6 +77,25 @@ function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expand
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
+
+const progress=document.getElementById('scroll-progress');
+const links=[...nav.querySelectorAll('a[href^="#"]')];
+const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
+function updateScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';
+ let active=0;
+ targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=120)active=i;});
+ // Navigation order differs from document order; choose nearest preceding section.
+ let best=-Infinity;
+ targets.forEach((el,i)=>{if(!el)return;const top=el.getBoundingClientRect().top;if(top<=120&&top>best){best=top;active=i;}});
+ links.forEach((a,i)=>{a.classList.toggle('active',i===active);if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+}
+addEventListener('scroll',updateScroll,{passive:true});addEventListener('resize',updateScroll);updateScroll();
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('entered');observer.unobserve(e.target);}});},{threshold:.08});
+ document.querySelectorAll('main section:not(.hero)').forEach(el=>observer.observe(el));
+}
 </script>
 </body>
 </html>
