@@ -1,24 +1,39 @@
 <!doctype html>
 <html lang="ja">
-
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Event Reflection & Progress Tracker</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <script
-      defer
-      src="%VITE_ANALYTICS_ENDPOINT%/umami"
-      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
-  </body>
-
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koto. | Portfolio</title>
+<meta name="description" content="個人開発と技術学習のポートフォリオ">
+<style>
+:root{--bg:#f5f8fa;--ink:#344d60;--muted:#536c7d;--line:#c6d9e5;--soft:#e6eef3;--accent:#47677e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Yu Gothic",Meiryo,sans-serif;line-height:1.9}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid #47677e;outline-offset:4px}header{position:sticky;top:0;z-index:5;background:#f5f8faf5;border-bottom:1px solid var(--line)}.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px}.brand{font-size:24px;font-weight:700;text-decoration:none}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px}button{font:inherit;color:inherit;background:white;border:1px solid var(--line);padding:6px 14px;border-radius:4px;cursor:pointer}#menu{display:none}main{max-width:1100px;margin:auto;padding:0 24px}section{padding:76px 0;border-bottom:1px solid var(--line)}.hero{min-height:480px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:48px}.eyebrow{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--muted)}h1{font-size:clamp(36px,5.5vw,66px);line-height:1.35;letter-spacing:.04em;margin:20px 0}h2{font-size:clamp(24px,3vw,34px);line-height:1.5;margin:8px 0 28px}h3{font-size:22px;margin:8px 0}p{margin:12px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.action{display:inline-block;padding:10px 22px;background:var(--accent);color:white;text-decoration:none;border-radius:4px}.action.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.art{aspect-ratio:1;position:relative;background:var(--soft);overflow:hidden;border-radius:50% 50% 8% 50%;max-width:360px;width:100%;justify-self:center}.art:before,.art:after{content:"";position:absolute;border:1px solid #7892a6;border-radius:50%;width:65%;height:65%;top:12%;left:12%}.art:after{background:#c6d9e5;opacity:.7;top:35%;left:38%;width:48%;height:48%}.split{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}.facts{margin:0;background:var(--soft);padding:24px}.facts dt{font-size:12px;color:var(--muted)}.facts dd{margin:0 0 12px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.item{padding:20px 0;border-top:1px solid var(--line)}.item p{color:var(--muted)}.project{background:white;border:1px solid var(--line);padding:30px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin:24px 0}.status{font-size:12px;color:var(--accent);font-weight:700}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tags span{font-size:12px;padding:4px 10px;background:var(--soft)}.mock{align-self:center;background:var(--soft);padding:24px;border:1px solid var(--line);border-radius:6px}.mock div{height:14px;background:#c6d9e5;margin:12px 0;border-radius:3px}.mock div:nth-child(2){width:70%}.mock div:nth-child(3){width:85%}.mock div:nth-child(4){width:45%}.vision{background:var(--soft);padding:40px;margin:32px 0}footer{max-width:1100px;margin:auto;padding:30px 24px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+@media(max-width:700px){.nav{flex-wrap:wrap}.js #menu{display:block}.js nav:not(.open){display:none}nav{width:100%;gap:12px;flex-direction:column}.hero,.split,.project,.grid{grid-template-columns:1fr;gap:20px}.hero{min-height:0}.art{max-width:200px}section{padding:48px 0}.project,.vision{padding:22px}main{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header><div class="nav"><a class="brand" href="#top">Koto.</a><button id="menu" aria-expanded="false" aria-controls="navigation">メニュー</button><nav id="navigation" aria-label="ページ内ナビゲーション"><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#vision">Vision</a></nav></div></header>
+<main>
+<section class="hero"><div><span class="eyebrow">HELLO, I'M KOTO.</span><h1>好奇心から、<br>次の挑戦へ。</h1><p>情報技術を学びながら、アプリ開発やコンテストなど、さまざまなことに挑戦しています。新しいことを学び、考え、形にすることを大切にしています。</p><div class="actions"><a class="action" href="#about">私について</a><a class="action secondary" href="#projects">制作物を見る</a></div></div><div class="art" aria-hidden="true"></div></section>
+<section id="about"><span class="eyebrow">01 — ABOUT ME</span><h2>私について</h2><div class="split"><div><p>プログラミングやAIなどの情報技術に興味があり、個人でのアプリ開発やコンテスト、技術系イベントへの参加などに取り組んでいます。</p><p>興味を持ったことには積極的に挑戦し、日常の課題を実際に使えるものへとつなげたいと考えています。</p></div><dl class="facts"><dt>Interests</dt><dd>IT・AI・ものづくり</dd><dt>Personality</dt><dd>好奇心・行動力</dd><dt>Current Focus</dt><dd>個人開発・技術学習</dd></dl></div></section>
+<section id="interests"><span class="eyebrow">02 — INTERESTS</span><h2>興味のあること</h2><div class="grid"><div class="item"><h3>ソフトウェア開発</h3><p>日常の課題を解決するアプリや仕組みを作ること。</p></div><div class="item"><h3>AIと人間の関係</h3><p>自分で考えることを大切にしながら、AIと協働する方法。</p></div><div class="item"><h3>データサイエンス</h3><p>データから特徴や課題を見つけること。</p></div><div class="item"><h3>UI / UX</h3><p>使いやすく、分かりやすい体験を設計すること。</p></div><div class="item"><h3>ハードウェア</h3><p>ソフトウェアと物理的なものづくりを組み合わせることにも挑戦したいです。</p></div></div></section>
+<section id="projects"><span class="eyebrow">03 — PROJECTS</span><h2>制作物</h2><article class="project"><div><span class="status">公開済み</span><h3>OffTracker</h3><p>PCでの作業を自動で記録し、自分の作業の特徴に気づくことで、より効率的な進め方を見つけられるよう支援するアプリです。</p><p><strong>開発の背景</strong>：長時間の作業後に何をしていたのか思い出せないという課題。</p><p><strong>設計の考え方</strong>：行動を一方的に評価せず、本人の気づきを支援すること。</p><div class="tags"><span>Tauri</span><span>Rust</span><span>SQLite</span><span>JavaScript</span></div></div><div class="mock" aria-hidden="true">OffTracker<div></div><div></div><div></div></div></article><article class="project"><div><span class="status">開発中</span><h3>Personal OS</h3><p>学習や開発などの日々の活動を一元管理し、次に何をすべきか分かりやすくするシステムです。</p><p><strong>開発の背景</strong>：複数の活動を並行する中で情報が分散してしまうこと。</p><p><strong>設計の考え方</strong>：AIは情報整理と提案を行い、最終的な意思決定は人が行うこと。</p><div class="tags"><span>Web</span><span>Supabase</span><span>Vercel</span><span>AI</span></div></div><div class="mock" aria-hidden="true">Personal OS<div></div><div></div><div></div></div></article></section>
+<section id="experiences"><span class="eyebrow">04 — EXPERIENCES</span><h2>挑戦・活動経験</h2><div class="grid"><div class="item"><h3>個人開発</h3><p>企画、設計、実装、検証、公開、改善に取り組んでいます。</p></div><div class="item"><h3>コンテスト・技術イベント</h3><p>技術やデータ活用を学ぶ機会として、さまざまな挑戦をしています。</p></div><div class="item"><h3>チーム開発</h3><p>役割分担や情報共有を通じて、協働することを学んでいます。</p></div></div></section>
+<section id="skills"><span class="eyebrow">05 — SKILLS</span><h2>技術・開発経験</h2><p>これまで使用した技術や取り組んだ分野を紹介します。</p><div class="grid"><div class="item"><h3>Frontend</h3><p>HTML / CSS / JavaScript / TypeScript / React / Vite</p></div><div class="item"><h3>Application</h3><p>Tauri / Rust / SQLite</p></div><div class="item"><h3>Tools & Platform</h3><p>Git / GitHub / Vercel / Supabase</p></div><div class="item"><h3>Product Design</h3><p>要件定義 / UI・UX / 検証・改善</p></div></div><p>AIも活用しながら、何を作るべきかを考え、設計や検証を大切にしています。</p></section>
+<section id="learning"><span class="eyebrow">06 — CURRENTLY LEARNING</span><h2>現在学んでいること</h2><div class="grid"><div class="item"><h3>Python・データ分析</h3><p>基礎文法から集計、可視化、分析へ。</p></div><div class="item"><h3>ソフトウェア設計</h3><p>実装の理解、テスト、保守しやすい構造。</p></div><div class="item"><h3>UI / UX・AI活用</h3><p>使いやすい設計と、AIとの協働方法。</p></div></div></section>
+<section id="values"><span class="eyebrow">07 — VALUES</span><h2>大切にしていること</h2><div class="grid"><div class="item">好奇心を行動につなげる</div><div class="item">自分で考え、判断する</div><div class="item">実際に役立つものを作る</div><div class="item">学びと改善を続ける</div></div></section>
+<section id="vision"><span class="eyebrow">08 — VISION</span><div class="vision"><h2>人と技術が、よりよく共存できる社会へ。</h2><p>AIや情報技術が発展する一方で、自分で考えたり学んだりする機会が減ってしまう可能性もあると感じています。</p><p>技術に依存するのではなく、技術と協働しながら、自分で考え、行動できる社会を目指したいです。</p></div></section>
+<section id="links"><span class="eyebrow">09 — LINKS</span><h2>活動・発信先</h2><p>制作物や学習記録の公開先は、準備が整い次第追加します。</p></section>
+</main><footer><span>© 2026 Koto.</span><a href="#top">ページ上部へ ↑</a></footer>
+<script>
+const menu=document.getElementById('menu');
+const nav=document.getElementById('navigation');
+document.documentElement.classList.add('js');
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
+</script>
+</body>
 </html>
