@@ -159,6 +159,19 @@ body,header,.project,.item,.vision,#interests,.room-nav a,.tags span,button{tran
 .portfolio-section .room-arrival,.portfolio-section.room-arrival{animation:room-arrival 1.2s ease-out}
 @media(max-width:700px){.portfolio-section .motion-entered{animation-duration:.6s;animation-delay:0ms}.work-case.motion-entered .work-visual,.work-case.motion-entered .work-heading,.work-case.motion-entered .work-description{animation-name:editorial-rise-v2;animation-duration:.65s}.work-case.motion-entered .work-heading{animation-delay:0ms}.work-case.motion-entered .work-visual{animation-delay:70ms}.work-case.motion-entered .work-description{animation-delay:140ms}}
 @media(prefers-reduced-motion:reduce){.portfolio-section .motion-entered,.portfolio-section .motion-entered *, .portfolio-section .motion-entered::before,.portfolio-section .motion-entered::after{animation:none!important;transition:none!important}}
+/* Motion v3: pending and animation first frame use identical values. */
+.portfolio-section .motion-pending:not(.work-case){opacity:.28;transform:translateY(26px)}
+.portfolio-section .work-case.motion-pending .work-visual{opacity:.25;transform:translateX(-30px)}
+.portfolio-section .work-case.motion-pending .work-heading,.portfolio-section .work-case.motion-pending .work-description{opacity:.25;transform:translateX(30px)}
+.portfolio-section .work-case.motion-pending .reverse .work-visual{transform:translateX(30px)}
+.portfolio-section .work-case.motion-pending .reverse .work-heading,.portfolio-section .work-case.motion-pending .reverse .work-description{transform:translateX(-30px)}
+.portfolio-section .work-case.motion-pending,.portfolio-section .work-case.motion-entered{overflow:hidden}
+.portfolio-section .work-case.motion-pending .diagram-motion{opacity:.15;transform-box:fill-box;transform-origin:left center;transform:scaleX(.05)}
+.portfolio-section>.eyebrow.motion-pending::after,.experience-list article.motion-pending::before{transform:scaleX(.15);opacity:.35}
+.portfolio-section .portfolio-vision.motion-pending{opacity:.25;transform:translateY(24px)}
+@media(max-width:700px){.portfolio-section .work-case.motion-pending .work-visual,.portfolio-section .work-case.motion-pending .work-heading,.portfolio-section .work-case.motion-pending .work-description{opacity:.28;transform:translateY(26px)}}
+@media(prefers-reduced-motion:reduce){.portfolio-section .motion-pending,.portfolio-section .motion-pending *,.portfolio-section .motion-pending::before,.portfolio-section .motion-pending::after{opacity:1!important;transform:none!important;animation:none!important}}
+@media print{.portfolio-section .motion-pending,.portfolio-section .motion-pending *,.portfolio-section .motion-entered,.portfolio-section .motion-entered *{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
 </head>
 <body id="top">
@@ -199,23 +212,38 @@ function updateScroll(){
  links.forEach((a,i)=>{a.classList.toggle('active',i===active);if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
 }
 addEventListener('scroll',updateScroll,{passive:true});addEventListener('resize',updateScroll);updateScroll();
-// Start motion when content reaches the reading zone, not the viewport edge.
+// Motion state machine: visible by default, prepare only offscreen blocks.
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const selector='.portfolio-section > .eyebrow,.portfolio-section > h2,.profile-layout > *, .work-case,.other-work,.experience-list > article,.skill-columns > div,.development-note,.interest-entry,.value-grid > div,.portfolio-vision,.portfolio-section#links > .work-links';
  const blocks=[...document.querySelectorAll(selector)];
- const seen=new WeakSet();
+ const pending=new Set();
+ const finish=el=>{pending.delete(el);el.classList.remove('motion-pending','motion-entered');el.classList.add('motion-done');observer.unobserve(el)};
  const observer=new IntersectionObserver(entries=>{
   entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach((e,i)=>{
-   if(seen.has(e.target))return;seen.add(e.target);
-   e.target.style.setProperty('--motion-delay',Math.min(i,3)*90+'ms');
-   e.target.classList.add('motion-entered');observer.unobserve(e.target);
+   const el=e.target;if(!pending.has(el))return;
+   pending.delete(el);observer.unobserve(el);
+   el.style.setProperty('--motion-delay',Math.min(i,3)*70+'ms');
+   el.classList.replace('motion-pending','motion-entered');
+   // Remove animation state after the longest child animation has completed.
+   setTimeout(()=>finish(el),2200);
   });
- },{threshold:0,rootMargin:'-8% 0px -28% 0px'});
- blocks.forEach(el=>observer.observe(el));
- function skipTarget(target){if(!target)return;blocks.filter(el=>el===target||target.contains(el)||el.contains(target)).forEach(el=>{seen.add(el);observer.unobserve(el);el.classList.remove('motion-entered');});}
+ },{threshold:0,rootMargin:'0px 0px -18% 0px'});
+ function skipTarget(target){if(!target)return;blocks.filter(el=>el===target||target.contains(el)||el.contains(target)).forEach(finish)}
+ // Never reset content already visible at startup, including restored scroll positions.
+ blocks.forEach(el=>{
+  if(el.getBoundingClientRect().top>=window.innerHeight){el.classList.add('motion-pending');pending.add(el);observer.observe(el)}
+  else el.classList.add('motion-done');
+ });
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>skipTarget(document.getElementById(a.getAttribute('href').slice(1)))));
  document.addEventListener('focusin',e=>{const block=e.target.closest(selector);if(block)skipTarget(block)});
- if(location.hash)skipTarget(document.getElementById(location.hash.slice(1)));
+ function revealHash(){if(location.hash)skipTarget(document.getElementById(location.hash.slice(1)))}
+ revealHash();window.addEventListener('hashchange',revealHash);
+ // Fast scrolling, history restoration and motion preference changes must not hide content.
+ function recover(){pending.forEach(el=>{if(el.getBoundingClientRect().bottom<0)finish(el)})}
+ window.addEventListener('scroll',recover,{passive:true});
+ window.addEventListener('pageshow',()=>{pending.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)finish(el)})});
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ if(preference.addEventListener)preference.addEventListener('change',e=>{if(e.matches)blocks.forEach(finish)});
 }
 
 const tip=document.querySelector('.room-tooltip'),visual=document.querySelector('.room-visual');const roomObjects=[...document.querySelectorAll('.room-object')];function hideTip(){tip.hidden=true;roomObjects.forEach(el=>el.classList.remove('is-preview'))}function showTip(el){hideTip();el.classList.add('is-preview');const [name,desc]=el.dataset.tip.split(' — ');const title=document.createElement('strong'),detail=document.createElement('small');title.textContent=name;detail.textContent=desc+' · 詳細へ';tip.replaceChildren(title,detail);tip.hidden=false;const r=el.getBoundingClientRect(),v=visual.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(v.width-tip.offsetWidth,r.left-v.left+r.width/2-tip.offsetWidth/2))+'px';const above=r.top-v.top-tip.offsetHeight-8;tip.style.top=(above>=0?above:r.bottom-v.top+8)+'px'}function arrive(el){hideTip();const target=document.getElementById(el.getAttribute('href').slice(1));if(target){target.classList.remove('room-arrival');requestAnimationFrame(()=>target.classList.add('room-arrival'));}}roomObjects.forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(el)});el.addEventListener('pointerleave',hideTip);el.addEventListener('focus',()=>showTip(el));el.addEventListener('blur',hideTip);el.addEventListener('click',()=>arrive(el));});document.querySelectorAll('.room-nav a').forEach(a=>{const el=roomObjects.find(o=>o.getAttribute('href')===a.getAttribute('href'));if(!el)return;a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(el)});a.addEventListener('pointerleave',hideTip);a.addEventListener('focus',()=>showTip(el));a.addEventListener('blur',hideTip);a.addEventListener('click',()=>arrive(el));});document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});addEventListener('resize',hideTip);
