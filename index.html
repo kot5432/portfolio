@@ -125,7 +125,7 @@ body,header,.project,.item,.vision,#interests,.room-nav a,.tags span,button{tran
 @keyframes pf-vision{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .portfolio-section{--rise:18px}
 .portfolio-section .motion-pending:not(.work-case):not(.portfolio-vision){opacity:0;translate:0 var(--rise)}
-.portfolio-section .motion-entered:not(.work-case):not(.portfolio-vision){animation:pf-reveal .62s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--motion-delay,0ms)}
+.portfolio-section .motion-entered:not(.work-case):not(.portfolio-vision){animation:pf-reveal .72s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--motion-delay,0ms)}
 .portfolio-section>.eyebrow{display:inline-block;position:relative}
 .portfolio-section>.eyebrow::after{content:"";display:block;width:32px;height:2px;background:var(--portfolio-rule);margin-top:5px;transform-origin:left}
 .portfolio-section>.eyebrow.motion-pending::after{scale:0 1}
@@ -133,7 +133,7 @@ body,header,.project,.item,.vision,#interests,.room-nav a,.tags span,button{tran
 .work-case .work-visual{--slide:-24px}.work-case .work-heading,.work-case .work-description{--slide:24px}
 .work-case .reverse .work-visual{--slide:24px}.work-case .reverse .work-heading,.work-case .reverse .work-description{--slide:-24px}
 .work-case.motion-pending :is(.work-visual,.work-heading,.work-description){opacity:0;translate:var(--slide) 0}
-.work-case.motion-entered :is(.work-visual,.work-heading,.work-description){animation:pf-slide .75s cubic-bezier(.2,.75,.2,1) both}
+.work-case.motion-entered :is(.work-visual,.work-heading,.work-description){animation:pf-slide .85s cubic-bezier(.2,.75,.2,1) both}
 .work-case.motion-entered .work-heading{animation-delay:80ms}.work-case.motion-entered .work-description{animation-delay:160ms}
 .work-case.motion-pending,.work-case.motion-entered{overflow:hidden}
 .diagram-motion{transform-box:fill-box;transform-origin:left center}
@@ -157,7 +157,7 @@ body,header,.project,.item,.vision,#interests,.room-nav a,.tags span,button{tran
 @media(hover:hover) and (pointer:fine){.work-case:hover{border-left-color:var(--portfolio-rule);box-shadow:0 4px 16px #344d6012}.interest-entry:hover{background:var(--portfolio-band-strong)}.work-detail summary:hover{background:var(--portfolio-band)}}
 .portfolio-section :focus-visible{outline:2px solid var(--portfolio-rule);outline-offset:3px}
 #navigation a[aria-current="location"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-@media(max-width:700px){.portfolio-section{--rise:14px}.work-case.motion-pending :is(.work-visual,.work-heading,.work-description){translate:0 var(--rise)}.work-case.motion-entered :is(.work-visual,.work-heading,.work-description){animation-name:pf-reveal;animation-duration:.55s}.portfolio-section .motion-entered:not(.work-case):not(.portfolio-vision){animation-duration:.5s}}
+@media(max-width:700px){.portfolio-section{--rise:14px}.work-case.motion-pending :is(.work-visual,.work-heading,.work-description){translate:0 var(--rise)}.work-case.motion-entered :is(.work-visual,.work-heading,.work-description){animation-name:pf-reveal;animation-duration:.65s}.portfolio-section .motion-entered:not(.work-case):not(.portfolio-vision){animation-duration:.6s}}
 @media(prefers-reduced-motion:reduce),print{.portfolio-section .motion-pending,.portfolio-section .motion-pending *,.portfolio-section .motion-entered,.portfolio-section .motion-entered *{opacity:1!important;translate:none!important;scale:1!important;clip-path:none!important;stroke-dashoffset:0!important;animation:none!important;transition:none!important}.portfolio-section *{transition:none!important}}
 /* Expanded portfolio editorial layout */
 .other-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.other-grid article{background:var(--portfolio-paper);padding:14px;border:1px solid var(--portfolio-rule);border-radius:5px;min-width:0}.other-grid h4{margin:6px 0}.other-grid p{margin:0;font-size:14px}.role-note{font-size:13px!important}.journey-filter{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}.journey-filter[hidden],.journey-year[hidden],.experience-list article[hidden]{display:none!important}.journey-filter button{font:inherit;font-size:13px;color:inherit;background:var(--portfolio-paper);border:1px solid var(--portfolio-rule);border-radius:4px;padding:8px 12px;cursor:pointer;min-height:44px}.journey-filter button[aria-pressed="true"]{background:var(--portfolio-vision);color:var(--portfolio-vision-text)}.journey-years{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.journey-year>h3{font-size:28px;margin:0 0 12px}.journey-year .experience-list article{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:10px;align-items:start}.journey-year .experience-list article small{font-size:11px;white-space:nowrap}.journey-year .experience-list h3{font-size:15px;overflow-wrap:anywhere}.journey-year .experience-list p{font-size:13px;margin:4px 0}.practical-experience{margin:16px 0}.interest-grid .interest-entry:last-child{grid-column:auto}.portfolio-section#experiences{box-shadow:none;clip-path:none;background:transparent}
@@ -208,11 +208,13 @@ addEventListener('scroll',updateScroll,{passive:true});addEventListener('resize'
 const portfolioMotion=(()=>{
  const selector='.portfolio-section > .eyebrow,.portfolio-section > h2,.profile-layout > div,.profile-layout > aside,.work-case,.other-work > .eyebrow,.other-work > h3,.other-grid > article,.journey-year > h3,.experience-list > article,.skill-columns > div,.practical-experience,.development-note,.interest-entry,.portfolio-vision,#links > .work-links';
  const blocks=[...document.querySelectorAll(selector)], pending=new Set(), running=new Set(), pref=matchMedia('(prefers-reduced-motion: reduce)');
- let observer;
+ let observer, resizeTimer;
  function finish(el){pending.delete(el);running.delete(el);el.classList.remove('motion-pending','motion-entered');el.classList.add('motion-done');observer?.unobserve(el)}
  function reveal(target){if(target)blocks.filter(el=>el===target||target.contains(el)||el.contains(target)).forEach(finish)}
  if('IntersectionObserver' in window&&!pref.matches){
- observer=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach((e,i)=>{const el=e.target;if(!pending.has(el))return;pending.delete(el);observer.unobserve(el);running.add(el);el.style.setProperty('--motion-delay',Math.min(i,3)*(innerWidth<=700?50:80)+'ms');el.classList.replace('motion-pending','motion-entered');setTimeout(()=>finish(el),2300)})},{threshold:0,rootMargin:'0px 0px -12px 0px'});
+ function createObserver(){observer?.disconnect();observer=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach((e,i)=>{const el=e.target;if(!pending.has(el))return;pending.delete(el);observer.unobserve(el);running.add(el);el.style.setProperty('--motion-delay',Math.min(i,3)*(innerWidth<=700?65:100)+'ms');el.classList.replace('motion-pending','motion-entered');setTimeout(()=>finish(el),2500)})},{threshold:0,rootMargin:'0px 0px -'+Math.round(innerHeight*(innerWidth<=700?.17:.23))+'px 0px'});pending.forEach(el=>observer.observe(el));}
+ createObserver();
+ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(createObserver,120)},{passive:true});
  blocks.forEach(el=>{if(el.getBoundingClientRect().top>=innerHeight){el.classList.add('motion-pending');pending.add(el);observer.observe(el)}else finish(el)});
  }
  document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link)reveal(document.getElementById(link.getAttribute('href').slice(1)))});
